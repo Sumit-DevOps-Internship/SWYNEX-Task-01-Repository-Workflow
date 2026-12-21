@@ -53,9 +53,9 @@ The proposed branch structure is:
 - `develop`: Integration branch.
 - `feature/*`: Feature development branches.
 
-Changes intended for the release branch will go through pull requests and required validation checks.
+Changes intended for the release branch will go through pull requests. Data validation is performed locally using the Python validator, and the observed results are recorded in `validation/validation-results.csv` with supporting logs. No automated CI status checks are configured as required merge conditions.
 
-Actual branch protection settings will be verified after configuring the remote GitHub repository.
+The GitHub `main` branch protection ruleset was configured and verified on the remote repository.
 
 ## 7. Limitations
 
@@ -85,10 +85,8 @@ A separate working copy was created at:
 
 `data/output/practice-data-working.csv`
 
-The `cmp` command was used to compare the original and working copy. It returned exit code `0`, confirming that both files were byte-for-byte identical at the time of verification.
+The `cmp` command initially returned exit code `0`, confirming that the original and working copy were byte-for-byte identical at the time of that comparison.
 
-After the initial comparison, the working copy's line endings were normalized from CRLF to LF to satisfy Git's whitespace checks. This change was limited to line endings; no CSV field names or record values were intentionally modified. The original input was not modified.
+After the initial comparison, the working copy's line endings were normalized from CRLF to LF to satisfy Git whitespace checks. This was the only change made to the working copy. No CSV field names, record values, or records were intentionally modified. The original input file was not modified.
 
-No data transformations were applied to the working copy. Only line-ending normalization was performed. No transformations were applied during the initial copy. The working copy provides a separate file for subsequent processing while preserving the supplied source data.
-
-The original input must not be overwritten during validation or processing.
+The working copy is maintained separately from the supplied original and is a line-ending-normalized copy, not a data-transformed dataset. The original input must not be overwritten during validation or subsequent processing.
