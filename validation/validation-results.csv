@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Accept valid CSV,Accepted 24 records,PASS,T01-normal-input.log
+T02,Missing or empty input,Reject empty CSV,Rejected empty CSV with no header,PASS,T02-empty-input.log
+T03,Constraint violation,Reject negative duration,Rejected negative duration at row 2,PASS,T03-constraint-violation.log

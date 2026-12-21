@@ -41,3 +41,12 @@ The proposed workflow is:
 ## Change Management
 
 Any change to the proposed architecture, branching strategy, input handling, or validation approach must be recorded in this document with its reason and implementation status.
+
+### D013 — Normalize working-copy line endings
+
+- **Decision:** Normalize the working CSV to LF line endings.
+- **Reason:** Git's staged whitespace check identified CRLF carriage-return characters as trailing whitespace.
+- **Scope:** Applied only to `data/output/practice-data-working.csv`.
+- **Original input:** `data/input/practice-data.csv` was preserved unchanged.
+- **Validation:** The normalized working copy was re-staged, and `git diff --cached --check` completed without warnings.
+- **Data impact:** No CSV field names or record values were intentionally changed.
