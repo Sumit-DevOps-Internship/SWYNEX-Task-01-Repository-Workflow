@@ -1,0 +1,3 @@
+RESULT: FAIL
+Negative duration at row 2: -10
+EXIT_CODE=1
