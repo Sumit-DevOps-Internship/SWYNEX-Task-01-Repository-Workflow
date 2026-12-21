@@ -1,0 +1,3 @@
+RESULT: FAIL
+Input file is empty or has no header.
+EXIT_CODE=1
